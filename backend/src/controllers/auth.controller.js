@@ -1,62 +1,60 @@
-import { registerSchema,loginSchema } from "../validators/auth.validator.js";
-import { registerUser,loginUser,getUserProfile} from "../services/auth.service.js";
+import {
+  registerSchema,
+  loginSchema,
+} from "../validators/auth.validator.js";
 
-export const register = async (req, res, next) => {
-  try {
-    const result = registerSchema.safeParse(req.body);
+import {
+  registerUser,
+  loginUser,
+  getUserProfile,
+} from "../services/auth.service.js";
 
-    if (!result.success) {
-      return res.status(400).json({
-        success: false,
-        errors: result.error.issues,
-      });
-    }
+import asyncHandler from "../utils/asyncHandler.js";
+import AppError from "../utils/AppError.js";
 
-    const data = await registerUser(result.data);
+export const register = asyncHandler(async (req, res) => {
+  const result = registerSchema.safeParse(req.body);
 
-    return res.status(201).json({
-      success: true,
-      message: "Registration successful",
-      data,
-    });
-
-  } catch (error) {
-    next(error);
+  if (!result.success) {
+    throw new AppError(
+      result.error.issues[0].message,
+      400
+    );
   }
-};
-export const login = async (req, res, next) => {
-  try {
-    const result = loginSchema.safeParse(req.body);
 
-    if (!result.success) {
-      return res.status(400).json({
-        success: false,
-        errors: result.error.issues,
-      });
-    }
+  const data = await registerUser(result.data);
 
-    const data = await loginUser(result.data);
+  res.status(201).json({
+    success: true,
+    message: "Registration successful",
+    data,
+  });
+});
 
-    return res.status(200).json({
-      success: true,
-      message: "Login successful",
-      data,
-    });
+export const login = asyncHandler(async (req, res) => {
+  const result = loginSchema.safeParse(req.body);
 
-  } catch (error) {
-    next(error);
+  if (!result.success) {
+    throw new AppError(
+      result.error.issues[0].message,
+      400
+    );
   }
-};
-export const getMe = async (req, res, next) => {
-  try {
-    const user = await getUserProfile(req.user.id);
 
-    return res.status(200).json({
-      success: true,
-      data: user,
-    });
+  const data = await loginUser(result.data);
 
-  } catch (error) {
-    next(error);
-  }
-};
+  res.status(200).json({
+    success: true,
+    message: "Login successful",
+    data,
+  });
+});
+
+export const getMe = asyncHandler(async (req, res) => {
+  const user = await getUserProfile(req.user.id);
+
+  res.status(200).json({
+    success: true,
+    data: user,
+  });
+});

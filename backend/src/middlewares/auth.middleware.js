@@ -1,13 +1,13 @@
 import jwt from "jsonwebtoken";
+import AppError from "../utils/AppError.js";
 
 export const protect = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({
-      success: false,
-      message: "Authentication required",
-    });
+    return next(
+      new AppError("Authentication required", 401)
+    );
   }
 
   const token = authHeader.split(" ")[1];
@@ -19,6 +19,10 @@ export const protect = (req, res, next) => {
       { algorithms: ["HS256"] }
     );
 
+    if (!decoded.userId) {
+      return next(new AppError("Invalid token", 401));
+    }
+
     req.user = {
       id: decoded.userId,
     };
@@ -26,9 +30,8 @@ export const protect = (req, res, next) => {
     next();
 
   } catch (error) {
-    return res.status(401).json({
-      success: false,
-      message: "Invalid or expired token",
-    });
+    return next(
+      new AppError("Invalid or expired token", 401)
+    );
   }
 };

@@ -7,6 +7,7 @@ import {
 } from "../repositories/user.repository.js";
 
 import { generateToken } from "../utils/jwt.js";
+import AppError from "../utils/AppError.js";
 
 export const registerUser = async (data) => {
   const { name, email, password } = data;
@@ -14,9 +15,7 @@ export const registerUser = async (data) => {
   const existingUser = await findUserByEmail(email);
 
   if (existingUser) {
-    const error = new Error("Email already registered");
-    error.statusCode = 409;
-    throw error;
+    throw new AppError("Email already registered", 409);
   }
 
   const passwordHash = await bcrypt.hash(password, 12);
@@ -38,9 +37,7 @@ export const loginUser = async (data) => {
   const user = await findUserByEmail(email);
 
   if (!user) {
-    const error = new Error("Invalid credentials");
-    error.statusCode = 401;
-    throw error;
+    throw new AppError("Invalid credentials", 401);
   }
 
   const isPasswordValid = await bcrypt.compare(
@@ -49,14 +46,17 @@ export const loginUser = async (data) => {
   );
 
   if (!isPasswordValid) {
-    const error = new Error("Invalid credentials");
-    error.statusCode = 401;
-    throw error;
+    throw new AppError("Invalid credentials", 401);
   }
 
   const token = generateToken(user.id);
 
-  const { password_hash, ...safeUser } = user;
+  const safeUser = {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    created_at: user.created_at,
+  };
 
   return {
     user: safeUser,
@@ -68,9 +68,7 @@ export const getUserProfile = async (userId) => {
   const user = await findUserById(userId);
 
   if (!user) {
-    const error = new Error("User not found");
-    error.statusCode = 404;
-    throw error;
+    throw new AppError("User not found", 404);
   }
 
   return user;
