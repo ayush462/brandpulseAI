@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import {
   findUserByEmail,
   createUser,
+  findUserById,
 } from "../repositories/user.repository.js";
 
 import { generateToken } from "../utils/jwt.js";
@@ -61,4 +62,16 @@ export const loginUser = async (data) => {
     user: safeUser,
     token,
   };
+};
+
+export const getUserProfile = async (userId) => {
+  const user = await findUserById(userId);
+
+  if (!user) {
+    const error = new Error("User not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return user;
 };
