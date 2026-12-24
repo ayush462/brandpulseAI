@@ -13,6 +13,8 @@ import * as competitorService
 import { brandGraph } from "../graphs/brand.graph.js";
 import * as brandService from "./brand.service.js";
 import AppError from "../utils/AppError.js";
+import pool from "../config/db.js";
+import * as reportService from "./report.service.js";
 
 export const analyzeBrand = async (brand) => {
 
@@ -111,7 +113,12 @@ export const discoverCompetitors = async (brand) => {
         competitors: savedCompetitors
     };
 };
-export const generateBrandReport = async (brandId, userId) => {
+export const generateBrandReport = async (
+    brandId,
+    userId
+) => {
+
+    // Step 1: Verify brand ownership
 
     const brand = await brandService.getBrandById(
         brandId,
@@ -122,15 +129,109 @@ export const generateBrandReport = async (brandId, userId) => {
         throw new AppError("Brand not found", 404);
     }
 
+
+    // Step 2: Execute AI workflow
+
     const result = await brandGraph.invoke({
         brand
     });
 
-    return {
-        brand: result.brand,
-        research: result.research,
-        competitors: result.competitors,
-        analysis: result.analysis,
-        strategy: result.strategy
-    };
+
+    // Step 3: Acquire database connection
+
+    const client = await pool.connect();
+
+    try {
+
+        // Step 4: Start transaction
+
+        await client.query("BEGIN");
+
+
+        // Recheck ownership after the long AI operation
+
+        const ownedBrand = await client.query(`
+            SELECT id
+            FROM brands
+            WHERE id = $1 AND user_id = $2
+            FOR UPDATE
+        `, [brandId, userId]);
+
+        if (!ownedBrand.rows.length) {
+            throw new AppError("Brand not found", 404);
+        }
+
+
+        // Step 5: Filter invalid and duplicate competitors
+
+        const seen = new Set();
+
+        const competitors = result.competitors.filter(
+            competitor => {
+
+                const name = competitor.name
+                    .trim()
+                    .toLowerCase();
+
+                if (!name ||
+                    name === brand.name.trim().toLowerCase() ||
+                    seen.has(name)
+                ) {
+                    return false;
+                }
+
+                seen.add(name);
+
+                return true;
+            }
+        );
+
+
+        // Step 6: Save discovered competitors
+
+        await competitorService.saveDiscoveredCompetitors(
+            brandId,
+            competitors,
+            client
+        );
+
+
+        // Step 7: Save complete AI report
+
+        const savedReport = await reportService.createReport(
+            brandId,
+            {
+                ...result,
+                competitors
+            },
+            client
+        );
+
+
+        // Step 8: Commit transaction
+
+        await client.query("COMMIT");
+
+
+        return {
+            id: savedReport.id,
+            brand: savedReport.brand_snapshot,
+            research: savedReport.research,
+            competitors: savedReport.competitors,
+            analysis: savedReport.analysis,
+            strategy: savedReport.strategy,
+            created_at: savedReport.created_at
+        };
+
+    } catch (error) {
+
+        await client.query("ROLLBACK");
+
+        throw error;
+
+    } finally {
+
+        client.release();
+
+    }
 };

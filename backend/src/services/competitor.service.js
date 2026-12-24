@@ -57,14 +57,21 @@ export const deleteCompetitor = async (id, brandId) => {
 };
 export const saveDiscoveredCompetitors = async (
     brandId,
-    competitors
+    competitors,
+    db = pool
 ) => {
 
-    const client = await pool.connect();
+    const ownTransaction = db === pool;
+
+    const client = ownTransaction
+        ? await pool.connect()
+        : db;
 
     try {
 
-        await client.query("BEGIN");
+        if (ownTransaction) {
+            await client.query("BEGIN");
+        }
 
         const savedCompetitors = [];
 
@@ -98,18 +105,24 @@ export const saveDiscoveredCompetitors = async (
             }
         }
 
-        await client.query("COMMIT");
+        if (ownTransaction) {
+            await client.query("COMMIT");
+        }
 
         return savedCompetitors;
 
     } catch (error) {
 
-        await client.query("ROLLBACK");
+        if (ownTransaction) {
+            await client.query("ROLLBACK");
+        }
 
         throw error;
 
     } finally {
 
-        client.release();
+        if (ownTransaction) {
+            client.release();
+        }
     }
 };
