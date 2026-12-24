@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 
 import authRoutes from "./routes/auth.routes.js";
+import brandRoutes from "./routes/brand.routes.js";
+import competitorRoutes from "./routes/competitor.routes.js";
 
 import {
   notFound,
@@ -22,7 +24,11 @@ app.get("/health", (req, res) => {
 
 // API routes
 app.use("/api/auth", authRoutes);
-
+app.use("/api/brands", brandRoutes);
+app.use(
+    "/api/brands/:brandId/competitors",
+    competitorRoutes
+);
 // Handle unknown routes
 app.use(notFound);
 
