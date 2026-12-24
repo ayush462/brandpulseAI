@@ -1,0 +1,25 @@
+import * as aiService from "../services/ai.service.js";
+import * as brandService from "../services/brand.service.js";
+
+import asyncHandler from "../utils/asyncHandler.js";
+import AppError from "../utils/AppError.js";
+
+export const analyzeBrand = asyncHandler(async (req, res) => {
+
+    const brand = await brandService.getBrandById(
+        req.params.brandId,
+        req.user.id
+    );
+
+    if (!brand) {
+        throw new AppError("Brand not found", 404);
+    }
+
+    const analysis = await aiService.analyzeBrand(brand);
+
+    return res.status(200).json({
+        success: true,
+        brandId: brand.id,
+        analysis
+    });
+});

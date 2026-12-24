@@ -4,6 +4,7 @@ import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
 import brandRoutes from "./routes/brand.routes.js";
 import competitorRoutes from "./routes/competitor.routes.js";
+import aiRoutes from "./routes/ai.routes.js";
 
 import {
   notFound,
@@ -29,6 +30,7 @@ app.use(
     "/api/brands/:brandId/competitors",
     competitorRoutes
 );
+app.use("/api/ai", aiRoutes);
 // Handle unknown routes
 app.use(notFound);
 
