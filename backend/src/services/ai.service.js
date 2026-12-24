@@ -4,6 +4,12 @@ import {
     SystemMessage,
     HumanMessage
 } from "@langchain/core/messages";
+import {
+    competitorDiscoveryAgent
+} from "../agents/competitor.agent.js";
+
+import * as competitorService
+    from "./competitor.service.js";
 
 export const analyzeBrand = async (brand) => {
 
@@ -57,4 +63,48 @@ export const researchBrand = async (brand) => {
     `;
 
     return await researchAgent(query);
+};
+export const discoverCompetitors = async (brand) => {
+
+    const result = await competitorDiscoveryAgent(brand);
+
+    // Exclude the original brand and repeated names
+
+    const seen = new Set();
+
+    const competitors = result.competitors.filter(
+        competitor => {
+
+            const name = competitor.name
+                .trim()
+                .toLowerCase();
+
+            if (name === brand.name.trim().toLowerCase()) {
+                return false;
+            }
+
+            if (seen.has(name)) {
+                return false;
+            }
+
+            seen.add(name);
+
+            return true;
+        }
+    );
+
+    // Persist validated competitors
+
+    const savedCompetitors =
+        await competitorService.saveDiscoveredCompetitors(
+            brand.id,
+            competitors
+        );
+
+    return {
+        discovered: competitors.length,
+        saved: savedCompetitors.length,
+        skipped: competitors.length - savedCompetitors.length,
+        competitors: savedCompetitors
+    };
 };

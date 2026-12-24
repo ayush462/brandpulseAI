@@ -55,3 +55,61 @@ export const deleteCompetitor = async (id, brandId) => {
 
     return result.rows[0];
 };
+export const saveDiscoveredCompetitors = async (
+    brandId,
+    competitors
+) => {
+
+    const client = await pool.connect();
+
+    try {
+
+        await client.query("BEGIN");
+
+        const savedCompetitors = [];
+
+        for (const competitor of competitors) {
+
+            const { name, website, description } = competitor;
+
+            const result = await client.query(
+                `
+                INSERT INTO competitors
+                (brand_id, name, website, description, source)
+
+                VALUES ($1, $2, $3, $4, $5)
+
+                ON CONFLICT (brand_id, name)
+                DO NOTHING
+
+                RETURNING *
+                `,
+                [
+                    brandId,
+                    name,
+                    website,
+                    description,
+                    "ai"
+                ]
+            );
+
+            if (result.rows.length > 0) {
+                savedCompetitors.push(result.rows[0]);
+            }
+        }
+
+        await client.query("COMMIT");
+
+        return savedCompetitors;
+
+    } catch (error) {
+
+        await client.query("ROLLBACK");
+
+        throw error;
+
+    } finally {
+
+        client.release();
+    }
+};

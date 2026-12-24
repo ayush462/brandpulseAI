@@ -42,3 +42,26 @@ export const researchBrand = asyncHandler(async (req, res) => {
         research
     });
 });
+export const discoverCompetitors = asyncHandler(
+    async (req, res) => {
+
+        const brand = await brandService.getBrandById(
+            req.params.brandId,
+            req.user.id
+        );
+
+        if (!brand) {
+            throw new AppError("Brand not found", 404);
+        }
+
+        const result = await aiService.discoverCompetitors(
+            brand
+        );
+
+        return res.status(200).json({
+            success: true,
+            brandId: brand.id,
+            ...result
+        });
+    }
+);
