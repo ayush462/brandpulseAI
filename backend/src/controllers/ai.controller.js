@@ -65,3 +65,18 @@ export const discoverCompetitors = asyncHandler(
         });
     }
 );
+export const generateBrandReport = asyncHandler(
+    async (req, res) => {
+
+        const result = await aiService.generateBrandReport(
+            req.params.brandId,
+            req.user.id
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Brand report generated successfully",
+            data: result
+        });
+    }
+);

@@ -10,6 +10,9 @@ import {
 
 import * as competitorService
     from "./competitor.service.js";
+import { brandGraph } from "../graphs/brand.graph.js";
+import * as brandService from "./brand.service.js";
+import AppError from "../utils/AppError.js";
 
 export const analyzeBrand = async (brand) => {
 
@@ -106,5 +109,28 @@ export const discoverCompetitors = async (brand) => {
         saved: savedCompetitors.length,
         skipped: competitors.length - savedCompetitors.length,
         competitors: savedCompetitors
+    };
+};
+export const generateBrandReport = async (brandId, userId) => {
+
+    const brand = await brandService.getBrandById(
+        brandId,
+        userId
+    );
+
+    if (!brand) {
+        throw new AppError("Brand not found", 404);
+    }
+
+    const result = await brandGraph.invoke({
+        brand
+    });
+
+    return {
+        brand: result.brand,
+        research: result.research,
+        competitors: result.competitors,
+        analysis: result.analysis,
+        strategy: result.strategy
     };
 };
