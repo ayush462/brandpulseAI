@@ -1,73 +1,79 @@
 import * as brandService from "../services/brand.service.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import AppError from "../utils/AppError.js";
 
-export const createBrand = async (req, res) => {
-    try {
-        const { name } = req.body;
+export const createBrand = asyncHandler(async (req, res) => {
 
-        if (typeof name !== "string" || !name.trim()) {
-            return res.status(400).json({
-                message: "Brand name is required"
-            });
-        }
+    const brand = await brandService.createBrand(
+        req.user.id,
+        req.body
+    );
 
-        const brand = await brandService.createBrand(
-            req.user.id,
-            req.body
-        );
+    return res.status(201).json({
+        success: true,
+        brand
+    });
+});
 
-        return res.status(201).json({
-            success: true,
-            brand
-        });
+export const getBrands = asyncHandler(async (req, res) => {
 
-    } catch (error) {
-        console.error(error);
+    const brands = await brandService.getBrands(
+        req.user.id
+    );
 
-        return res.status(500).json({
-            message: "Failed to create brand"
-        });
+    return res.status(200).json({
+        success: true,
+        brands
+    });
+});
+
+export const getBrandById = asyncHandler(async (req, res) => {
+
+    const brand = await brandService.getBrandById(
+        req.params.id,
+        req.user.id
+    );
+
+    if (!brand) {
+        throw new AppError("Brand not found", 404);
     }
-};
 
-export const getBrands = async (req, res) => {
-    try {
-        const brands = await brandService.getBrands(
-            req.user.id
-        );
+    return res.status(200).json({
+        success: true,
+        brand
+    });
+});
+export const updateBrand = asyncHandler(async (req, res) => {
 
-        return res.status(200).json({
-            success: true,
-            brands
-        });
+    const brand = await brandService.updateBrand(
+        req.params.id,
+        req.user.id,
+        req.body
+    );
 
-    } catch (error) {
-        return res.status(500).json({
-            message: "Failed to fetch brands"
-        });
+    if (!brand) {
+        throw new AppError("Brand not found", 404);
     }
-};
 
-export const getBrandById = async (req, res) => {
-    try {
-        const brand = await brandService.getBrandById(
-            req.params.id,
-            req.user.id
-        );
+    return res.status(200).json({
+        success: true,
+        brand
+    });
+});
 
-        if (!brand) {
-            return res.status(404).json({
-                message: "Brand not found"
-            });
-        }
+export const deleteBrand = asyncHandler(async (req, res) => {
 
-        return res.status(200).json({
-            success: true,
-            brand
-        });
+    const brand = await brandService.deleteBrand(
+        req.params.id,
+        req.user.id
+    );
 
-    } catch (error) {
-        return res.status(500).json({
-            message: "Failed to fetch brand"
-        });
+    if (!brand) {
+        throw new AppError("Brand not found", 404);
     }
-};
+
+    return res.status(200).json({
+        success: true,
+        message: "Brand deleted successfully"
+    });
+});
