@@ -6,6 +6,7 @@ import brandRoutes from "./routes/brand.routes.js";
 import competitorRoutes from "./routes/competitor.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
 import reportRoutes from "./routes/report.routes.js";
+import chatRoutes from "./routes/chat.routes.js";
 
 import {
   notFound,
@@ -33,6 +34,7 @@ app.use(
 );
 app.use("/api/ai", aiRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/chat", chatRoutes);
 // Handle unknown routes
 app.use(notFound);
 
