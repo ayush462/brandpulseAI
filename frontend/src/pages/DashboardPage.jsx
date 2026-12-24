@@ -1,132 +1,259 @@
 import {
-  LogOut,
-  ShieldCheck,
-  UserRound,
-  Mail,
+  Building2,
+  Users,
+  Search,
+  Target,
+  ArrowUpRight,
+  Plus,
+  MessageSquare,
+  Sparkles,
 } from "lucide-react";
 
-import { useNavigate } from "react-router";
-
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router";
 
 import {
   Card,
+  CardContent,
   CardHeader,
   CardTitle,
   CardDescription,
-  CardContent,
 } from "@/components/ui/card";
 
-import Logo from "@/components/common/Logo";
+import { buttonVariants } from "@/components/ui/button";
 
-import ThemeSelector from "@/components/common/ThemeSelector";
+import PageHeader from "@/components/common/PageHeader";
 
 import { useAuthStore } from "@/store/auth.store";
 
+const stats = [
+  {
+    title: "Total Brands",
+    icon: Building2,
+    description: "Registered brands",
+  },
+  {
+    title: "Competitors",
+    icon: Users,
+    description: "Tracked competitors",
+  },
+  {
+    title: "Research Reports",
+    icon: Search,
+    description: "Generated research",
+  },
+  {
+    title: "AI Strategies",
+    icon: Target,
+    description: "Marketing strategies",
+  },
+];
+
+const actions = [
+  {
+    title: "Manage brands",
+    description: "Create and manage your brands",
+    icon: Building2,
+    url: "/dashboard/brands",
+  },
+  {
+    title: "Launch AI research",
+    description: "Research your brand and market",
+    icon: Search,
+    url: "/dashboard/research",
+  },
+  {
+    title: "Generate strategy",
+    description: "Create actionable marketing plans",
+    icon: Target,
+    url: "/dashboard/strategy",
+  },
+  {
+    title: "Ask AI assistant",
+    description: "Chat with your brand knowledge",
+    icon: MessageSquare,
+    url: "/dashboard/chat",
+  },
+];
+
 export default function DashboardPage() {
-  const navigate = useNavigate();
+  const user = useAuthStore((state) => state.user);
 
-  const { user, logout } = useAuthStore();
-
-  const handleLogout = () => {
-    logout();
-
-    toast.success("Logged out successfully");
-
-    navigate("/login", {
-      replace: true,
-    });
-  };
+  const firstName =
+    user?.name?.trim().split(/\s+/)[0] || "User";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="space-y-8">
 
-      <header className="border-b">
+      <PageHeader
+        title={`Welcome back, ${firstName}`}
+        description="Manage your brands and discover intelligent marketing insights."
+      >
 
-        <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3">
+        <Link
+          to="/dashboard/brands"
+          className={buttonVariants()}
+        >
 
-          <Logo />
+          <Plus className="size-4" />
 
-          <div className="flex items-center gap-3">
+          Create brand
 
-            <ThemeSelector />
+        </Link>
 
-            <Button
-              variant="outline"
-              onClick={handleLogout}
-            >
+      </PageHeader>
 
-              <LogOut className="size-4" />
+      {/* Statistics */}
 
-              Logout
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-            </Button>
+        {stats.map((stat) => (
+          <Card key={stat.title}>
 
-          </div>
+            <CardContent className="space-y-3 p-5">
 
-        </div>
+              <div className="flex items-center justify-between">
 
-      </header>
+                <p className="text-sm font-medium text-muted-foreground">
 
-      <main className="mx-auto max-w-7xl px-6 py-10">
+                  {stat.title}
 
-        <h1 className="text-3xl font-semibold tracking-tight">
+                </p>
 
-          Welcome, {user?.name}
+                <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
 
-        </h1>
+                  <stat.icon className="size-4" />
 
-        <p className="mt-2 text-muted-foreground">
+                </div>
 
-          Your intelligent marketing workspace.
+              </div>
 
-        </p>
+              <p className="text-3xl font-semibold tracking-tight">
 
-        <Card className="mt-8 max-w-md">
+                —
+
+              </p>
+
+              <p className="text-xs text-muted-foreground">
+
+                {stat.description}
+
+              </p>
+
+            </CardContent>
+
+          </Card>
+        ))}
+
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-3">
+
+        {/* Quick actions */}
+
+        <Card className="xl:col-span-2">
 
           <CardHeader>
 
-            <div className="mb-3 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-
-              <ShieldCheck className="size-6" />
-
-            </div>
-
             <CardTitle>
-              Authentication successful
+              Quick actions
             </CardTitle>
 
             <CardDescription>
 
-              Your session has been verified.
+              Access your most important marketing tools.
 
             </CardDescription>
 
           </CardHeader>
 
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-3">
 
-            <div className="flex items-center gap-3 text-sm">
+            {actions.map((action) => (
+              <Link
+                key={action.title}
+                to={action.url}
+                className="group flex items-center gap-4 rounded-lg border p-4 transition-colors hover:border-primary/40 hover:bg-muted/30"
+              >
 
-              <UserRound className="size-4 text-muted-foreground" />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
 
-              {user?.name}
+                  <action.icon className="size-5" />
 
-            </div>
+                </div>
 
-            <div className="flex items-center gap-3 text-sm">
+                <div className="min-w-0 flex-1">
 
-              <Mail className="size-4 text-muted-foreground" />
+                  <p className="text-sm font-medium">
+                    {action.title}
+                  </p>
 
-              {user?.email}
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {action.description}
+                  </p>
 
-            </div>
+                </div>
 
-            <div className="rounded-lg bg-primary/10 p-3 text-sm text-primary">
+                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
 
-              JWT authentication is working.
+              </Link>
+            ))}
+
+          </CardContent>
+
+        </Card>
+
+        {/* AI workspace */}
+
+        <Card>
+
+          <CardHeader>
+
+            <CardTitle>
+              AI workspace
+            </CardTitle>
+
+            <CardDescription>
+              Get started with BrandPulse AI.
+            </CardDescription>
+
+          </CardHeader>
+
+          <CardContent>
+
+            <div className="flex flex-col items-center rounded-xl border border-dashed px-4 py-10 text-center">
+
+              <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+
+                <Sparkles className="size-6" />
+
+              </div>
+
+              <h3 className="mt-4 text-sm font-semibold">
+
+                Your intelligent assistant
+
+              </h3>
+
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+
+                Select a brand to explore contextual
+                research, insights and marketing strategies.
+
+              </p>
+
+              <Link
+                to="/dashboard/chat"
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "mt-5",
+                })}
+              >
+
+                <MessageSquare className="size-4" />
+
+                Open AI assistant
+
+              </Link>
 
             </div>
 
@@ -134,7 +261,7 @@ export default function DashboardPage() {
 
         </Card>
 
-      </main>
+      </div>
 
     </div>
   );

@@ -202,3 +202,8 @@ body {
 button:not(:disabled) {
   cursor: pointer;
 }
+[data-sidebar="menu-button"] {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}

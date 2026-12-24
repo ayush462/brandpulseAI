@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useBrandStore } from "@/store/brand.store";
 
 import * as authService from "@/services/auth.service";
 
@@ -25,8 +26,10 @@ export const useAuthStore = create(
           if (!data?.user || !data?.token) {
             throw new Error("Invalid authentication response");
           }
+           useBrandStore.getState().clearActiveBrand();
+    queryClient.clear();
 
-          queryClient.clear();
+          
 
           set({
             user: data.user,
@@ -50,8 +53,9 @@ export const useAuthStore = create(
           if (!data?.user || !data?.token) {
             throw new Error("Invalid authentication response");
           }
-
-          queryClient.clear();
+ useBrandStore.getState().clearActiveBrand();
+    queryClient.clear();
+          
 
           set({
             user: data.user,
@@ -67,15 +71,18 @@ export const useAuthStore = create(
       },
 
       logout: () => {
-        set({
-          user: null,
-          token: null,
-          isAuthenticated: false,
-          isLoading: false,
-        });
+  set({
+    user: null,
+    token: null,
+    isAuthenticated: false,
+    isLoading: false,
+  });
 
-        queryClient.clear();
-      },
+  useBrandStore.getState().clearActiveBrand();
+
+  queryClient.clear();
+},
+
     }),
 
     {
