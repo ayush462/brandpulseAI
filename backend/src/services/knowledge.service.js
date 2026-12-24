@@ -49,6 +49,12 @@ export const storeKnowledge = async (
     try {
 
         await client.query("BEGIN");
+        await client.query(
+    `DELETE FROM knowledge_documents
+     WHERE brand_id = $1
+     AND source_type = $2`,
+    [brandId, sourceType]
+);
 
         const savedDocuments = [];
 

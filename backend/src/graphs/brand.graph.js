@@ -22,6 +22,12 @@ import {
     strategyAgent
 } from "../agents/strategy.agent.js";
 
+// NEW: Import knowledge retrieval node
+
+import {
+    retrieveKnowledgeNode
+} from "../agents/knowledge.agent.js";
+
 
 const researchNode = async (state) => {
 
@@ -64,6 +70,10 @@ const shouldContinue = (state) => {
 
 const workflow = new StateGraph(BrandState)
 
+    // NEW: Register knowledge retrieval node
+
+    .addNode("knowledgeNode", retrieveKnowledgeNode)
+
     .addNode("researchNode", researchNode)
 
     .addNode("competitorNode", competitorNode)
@@ -72,7 +82,11 @@ const workflow = new StateGraph(BrandState)
 
     .addNode("strategyNode", strategyAgent)
 
-    .addEdge(START, "researchNode")
+    // NEW: Retrieve knowledge before research
+
+    .addEdge(START, "knowledgeNode")
+
+    .addEdge("knowledgeNode", "researchNode")
 
     .addEdge("researchNode", "competitorNode")
 

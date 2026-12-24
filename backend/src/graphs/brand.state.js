@@ -4,6 +4,13 @@ export const BrandState = Annotation.Root({
 
     brand: Annotation(),
 
+    // NEW: Retrieved RAG knowledge
+
+    knowledgeContext: Annotation({
+        default: () => "",
+        reducer: (_, next) => next
+    }),
+
     research: Annotation({
         default: () => null,
         reducer: (_, next) => next

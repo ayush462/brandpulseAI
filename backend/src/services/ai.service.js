@@ -15,6 +15,7 @@ import * as brandService from "./brand.service.js";
 import AppError from "../utils/AppError.js";
 import pool from "../config/db.js";
 import * as reportService from "./report.service.js";
+import { indexAgentResult } from "./indexing.service.js";
 
 export const analyzeBrand = async (brand) => {
 
@@ -141,6 +142,10 @@ export const generateBrandReport = async (
 
     const client = await pool.connect();
 
+    // NEW: Declare outside transaction
+
+    let savedReport;
+
     try {
 
         // Step 4: Start transaction
@@ -148,7 +153,7 @@ export const generateBrandReport = async (
         await client.query("BEGIN");
 
 
-        // Recheck ownership after the long AI operation
+        // Recheck ownership
 
         const ownedBrand = await client.query(`
             SELECT id
@@ -162,7 +167,7 @@ export const generateBrandReport = async (
         }
 
 
-        // Step 5: Filter invalid and duplicate competitors
+        // Step 5: Filter competitors
 
         const seen = new Set();
 
@@ -198,7 +203,7 @@ export const generateBrandReport = async (
 
         // Step 7: Save complete AI report
 
-        const savedReport = await reportService.createReport(
+        savedReport = await reportService.createReport(
             brandId,
             {
                 ...result,
@@ -212,17 +217,6 @@ export const generateBrandReport = async (
 
         await client.query("COMMIT");
 
-
-        return {
-            id: savedReport.id,
-            brand: savedReport.brand_snapshot,
-            research: savedReport.research,
-            competitors: savedReport.competitors,
-            analysis: savedReport.analysis,
-            strategy: savedReport.strategy,
-            created_at: savedReport.created_at
-        };
-
     } catch (error) {
 
         await client.query("ROLLBACK");
@@ -234,4 +228,44 @@ export const generateBrandReport = async (
         client.release();
 
     }
+
+
+    // NEW Step 9: Automatically index agent results
+
+    await indexAgentResult(
+        brandId,
+        "research",
+        savedReport.research
+    );
+
+    await indexAgentResult(
+        brandId,
+        "competitors",
+        savedReport.competitors
+    );
+
+    await indexAgentResult(
+        brandId,
+        "analysis",
+        savedReport.analysis
+    );
+
+    await indexAgentResult(
+        brandId,
+        "strategy",
+        savedReport.strategy
+    );
+
+
+    // Step 10: Return final response
+
+    return {
+        id: savedReport.id,
+        brand: savedReport.brand_snapshot,
+        research: savedReport.research,
+        competitors: savedReport.competitors,
+        analysis: savedReport.analysis,
+        strategy: savedReport.strategy,
+        created_at: savedReport.created_at
+    };
 };
