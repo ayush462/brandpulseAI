@@ -92,3 +92,40 @@ export const storeKnowledge = async (
         client.release();
     }
 };
+export const searchKnowledge = async (
+    brandId,
+    query,
+    limit = 5
+) => {
+
+    const embedding = await generateEmbedding(
+        query,
+        "RETRIEVAL_QUERY"
+    );
+
+    const result = await pool.query(
+        `SELECT
+            id,
+            source_type,
+            content,
+            metadata,
+            1 - (embedding <=> $2::vector)
+                AS similarity
+
+        FROM knowledge_documents
+
+        WHERE brand_id = $1
+
+        ORDER BY embedding <=> $2::vector
+
+        LIMIT $3`,
+
+        [
+            brandId,
+            pgvector.toSql(embedding),
+            limit
+        ]
+    );
+
+    return result.rows;
+};
