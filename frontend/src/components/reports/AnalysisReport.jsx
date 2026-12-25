@@ -22,7 +22,7 @@ import {
 
 import { buttonVariants } from "@/components/ui/button";
 
-import MarkdownContent from "@/components/common/MarkdownContent";
+import MarkdownContent from "@/components/common/MarkDownContent";
 
 import SWOTCard from "./SWOTCard";
 
