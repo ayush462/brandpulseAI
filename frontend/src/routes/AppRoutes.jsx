@@ -25,8 +25,8 @@ import AnalysisPage from "@/pages/AnalysisPage";
 import StrategyPage from "@/pages/StrategyPage";
 import ChatPage from "@/pages/ChatPage";
 
-import AuthLayout from "@/layouts/AuthLayout";
-import DashboardLayout from "@/layouts/DashboardLayout";
+import AuthLayout from "@/Layouts/AuthLayout";
+import DashboardLayout from "@/Layouts/DashboardLayout";
 
 import PlaceholderPage from "@/components/common/PlaceholderPage";
 
