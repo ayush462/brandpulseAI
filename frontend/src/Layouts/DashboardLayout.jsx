@@ -1,4 +1,5 @@
 import { Outlet } from "react-router";
+import ErrorBoundary from "@/components/common/ErrorBoundary";
 
 import {
   SidebarProvider,
@@ -21,7 +22,11 @@ export default function DashboardLayout() {
 
         <main className="flex min-w-0 flex-1 flex-col p-4 sm:p-6 lg:p-8">
 
-          <Outlet />
+         <ErrorBoundary key={location.pathname}>
+
+  <Outlet />
+
+</ErrorBoundary>
 
         </main>
 

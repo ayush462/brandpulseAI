@@ -10,6 +10,7 @@ import { queryClient } from "@/lib/queryClient";
 import ThemeProvider from "@/providers/ThemeProvider";
 
 import { Toaster } from "@/components/ui/sonner";
+import ErrorBoundary from "@/components/common/ErrorBoundary";
 
 import App from "./App.jsx";
 
@@ -17,12 +18,12 @@ import "./index.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-
+     <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
 
       <BrowserRouter>
 
-        <ThemeProvider>
+        <ThemeProvider defaultTheme="dark">
 
           <App />
 
@@ -36,6 +37,7 @@ createRoot(document.getElementById("root")).render(
       </BrowserRouter>
 
     </QueryClientProvider>
+</ErrorBoundary>
 
   </StrictMode>
 );

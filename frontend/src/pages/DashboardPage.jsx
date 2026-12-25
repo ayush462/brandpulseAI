@@ -7,6 +7,7 @@ import {
   Plus,
   MessageSquare,
   Sparkles,
+  ChartNoAxesCombined,
 } from "lucide-react";
 
 import { Link } from "react-router";
@@ -28,6 +29,8 @@ import { useAuthStore } from "@/store/auth.store";
 
 import useActiveBrand from "@/hooks/useActiveBrand";
 import { useBrands } from "@/hooks/useBrands";
+import { useCompetitors } from "@/hooks/useCompetitors";
+
 
 const actions = [
   {
@@ -37,10 +40,22 @@ const actions = [
     url: "/dashboard/brands",
   },
   {
+    title: "Manage competitors",
+    description: "Discover and track your competitors",
+    icon: Users,
+    url: "/dashboard/competitors",
+  },
+  {
     title: "Launch AI research",
     description: "Research your brand and market",
     icon: Search,
     url: "/dashboard/research",
+  },
+  {
+    title: "View market analysis",
+    description: "Explore SWOT and market insights",
+    icon: ChartNoAxesCombined,
+    url: "/dashboard/analysis",
   },
   {
     title: "Generate strategy",
@@ -56,19 +71,63 @@ const actions = [
   },
 ];
 
+
 export default function DashboardPage() {
+
   const user = useAuthStore((state) => state.user);
 
   const { activeBrand } = useActiveBrand();
 
+  const activeBrandId = activeBrand?.id;
+
+
+  // Fetch brands
+
   const {
-    data: brands = [],
+    data: brandsData,
     isPending: brandsLoading,
     isError: brandsError,
   } = useBrands();
 
+
+  // Fetch competitors for active brand
+
+  const {
+    data: competitorsData,
+    isPending: competitorsLoading,
+    isError: competitorsError,
+  } = useCompetitors(activeBrandId);
+
+
+  // Normalize API responses
+
+  const brands = Array.isArray(brandsData)
+    ? brandsData
+    : [];
+
+  const competitors = Array.isArray(competitorsData)
+    ? competitorsData
+    : [];
+
+
   const firstName =
     user?.name?.trim().split(/\s+/)[0] || "User";
+
+
+  const isCompetitorLoading =
+    brandsLoading ||
+    (!!activeBrandId && competitorsLoading);
+
+
+  const competitorCount =
+    brandsError || (activeBrandId && competitorsError)
+      ? "—"
+      : activeBrandId
+        ? competitors.length
+        : 0;
+
+
+  // Workspace overview cards
 
   const stats = [
     {
@@ -77,29 +136,43 @@ export default function DashboardPage() {
       description: "Registered brands",
       value: brandsError ? "—" : brands.length,
       loading: brandsLoading,
+      url: "/dashboard/brands",
     },
     {
       title: "Competitors",
       icon: Users,
       description: "Tracked competitors",
-      value: "—",
+      value: competitorCount,
+      loading: isCompetitorLoading,
+      url: "/dashboard/competitors",
     },
     {
       title: "Research Reports",
       icon: Search,
-      description: "Generated research",
-      value: "—",
+      description: "Explore AI-powered brand research",
+      action: "View research",
+      url: "/dashboard/research",
+    },
+    {
+      title: "Market Analysis",
+      icon: ChartNoAxesCombined,
+      description: "Explore SWOT and market insights",
+      action: "View analysis",
+      url: "/dashboard/analysis",
     },
     {
       title: "AI Strategies",
       icon: Target,
-      description: "Marketing strategies",
-      value: "—",
+      description: "Explore actionable marketing plans",
+      action: "View strategies",
+      url: "/dashboard/strategy",
     },
   ];
 
+
   return (
-    <div className="space-y-8">
+
+    <div className="min-w-0 space-y-8">
 
       {/* Page Header */}
 
@@ -112,12 +185,15 @@ export default function DashboardPage() {
           to="/dashboard/brands"
           className={buttonVariants()}
         >
+
           <Plus className="size-4" />
 
           Create brand
+
         </Link>
 
       </PageHeader>
+
 
       {/* Active Brand */}
 
@@ -131,11 +207,15 @@ export default function DashboardPage() {
 
           </div>
 
+
           <div className="min-w-0 flex-1">
 
             <p className="text-xs font-medium text-muted-foreground">
+
               Active Brand
+
             </p>
+
 
             {brandsLoading ? (
 
@@ -159,6 +239,7 @@ export default function DashboardPage() {
 
                 </h2>
 
+
                 <p className="mt-1 text-sm text-muted-foreground">
 
                   {brandsError
@@ -168,6 +249,7 @@ export default function DashboardPage() {
                       : "Select a brand to start your AI workspace"}
 
                 </p>
+
 
                 {activeBrand?.website && (
 
@@ -184,6 +266,7 @@ export default function DashboardPage() {
             )}
 
           </div>
+
 
           <Link
             to="/dashboard/brands"
@@ -202,59 +285,140 @@ export default function DashboardPage() {
 
       </Card>
 
-      {/* Statistics */}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* Workspace Overview */}
 
-        {stats.map((stat) => (
+      <section className="space-y-4">
 
-          <Card key={stat.title}>
+        <div>
 
-            <CardContent className="space-y-3 p-5">
+          <h2 className="text-lg font-semibold">
 
-              <div className="flex items-center justify-between">
+            Workspace overview
 
-                <p className="text-sm font-medium text-muted-foreground">
+          </h2>
 
-                  {stat.title}
+          <p className="mt-1 text-sm text-muted-foreground">
 
-                </p>
+            {activeBrand
+              ? `Manage your brand intelligence for ${activeBrand.name}.`
+              : "Select a brand to explore your AI workspace."}
 
-                <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          </p>
 
-                  <stat.icon className="size-4" />
+        </div>
 
-                </div>
 
-              </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
 
-              {stat.loading ? (
+          {stats.map((stat) => (
 
-                <Skeleton className="h-9 w-16" />
+            <Link
+              key={stat.title}
+              to={stat.url}
+              className="group min-w-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
 
-              ) : (
+              <Card className="h-full transition-all duration-200 group-hover:border-primary/40 group-hover:bg-muted/20 group-hover:shadow-sm">
 
-                <p className="text-3xl font-semibold tracking-tight">
+                <CardContent className="flex h-full flex-col gap-4 p-5">
 
-                  {stat.value}
+                  {/* Card Title and Icon */}
 
-                </p>
+                  <div className="flex items-center justify-between gap-2">
 
-              )}
+                    <p className="text-sm font-medium text-muted-foreground">
 
-              <p className="text-xs text-muted-foreground">
+                      {stat.title}
 
-                {stat.description}
+                    </p>
 
-              </p>
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
 
-            </CardContent>
+                      <stat.icon className="size-4" />
 
-          </Card>
+                    </div>
 
-        ))}
+                  </div>
 
-      </div>
+
+                  {/* Count or Navigation Action */}
+
+                  {stat.loading ? (
+
+                    <Skeleton className="h-9 w-16" />
+
+                  ) : stat.action ? (
+
+                    <div className="flex min-h-9 items-center gap-2">
+
+                      <p className="text-base font-semibold transition-colors group-hover:text-primary">
+
+                        {stat.action}
+
+                      </p>
+
+                      <ArrowUpRight className="size-4 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+
+                    </div>
+
+                  ) : (
+
+                    <p className="text-3xl font-semibold tracking-tight tabular-nums">
+
+                      {stat.value}
+
+                    </p>
+
+                  )}
+
+
+                  {/* Card Description */}
+
+                  <div className="mt-auto flex items-center justify-between gap-2">
+
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+
+                      {stat.description}
+
+                    </p>
+
+
+                    {!stat.action && (
+
+                      <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+
+                    )}
+
+                  </div>
+
+                </CardContent>
+
+              </Card>
+
+            </Link>
+
+          ))}
+
+        </div>
+
+
+        {/* Statistics Error State */}
+
+        {(brandsError ||
+          (activeBrandId && competitorsError)) && (
+
+          <p className="text-xs text-destructive">
+
+            Some statistics could not be loaded.
+            Please try refreshing the page.
+
+          </p>
+
+        )}
+
+      </section>
+
 
       <div className="grid gap-5 xl:grid-cols-3">
 
@@ -265,7 +429,9 @@ export default function DashboardPage() {
           <CardHeader>
 
             <CardTitle>
+
               Quick actions
+
             </CardTitle>
 
             <CardDescription>
@@ -275,6 +441,7 @@ export default function DashboardPage() {
             </CardDescription>
 
           </CardHeader>
+
 
           <CardContent className="space-y-3">
 
@@ -292,6 +459,7 @@ export default function DashboardPage() {
 
                 </div>
 
+
                 <div className="min-w-0 flex-1">
 
                   <p className="text-sm font-medium">
@@ -308,7 +476,8 @@ export default function DashboardPage() {
 
                 </div>
 
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+
+                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
 
               </Link>
 
@@ -318,6 +487,7 @@ export default function DashboardPage() {
 
         </Card>
 
+
         {/* AI Workspace */}
 
         <Card>
@@ -325,7 +495,9 @@ export default function DashboardPage() {
           <CardHeader>
 
             <CardTitle>
+
               AI workspace
+
             </CardTitle>
 
             <CardDescription>
@@ -335,6 +507,7 @@ export default function DashboardPage() {
             </CardDescription>
 
           </CardHeader>
+
 
           <CardContent>
 
@@ -346,6 +519,7 @@ export default function DashboardPage() {
 
               </div>
 
+
               <h3 className="mt-4 text-sm font-semibold">
 
                 {activeBrand
@@ -354,6 +528,7 @@ export default function DashboardPage() {
 
               </h3>
 
+
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
 
                 {activeBrand
@@ -361,6 +536,7 @@ export default function DashboardPage() {
                   : "Select a brand to explore contextual research, insights and marketing strategies."}
 
               </p>
+
 
               <Link
                 to={
@@ -399,5 +575,7 @@ export default function DashboardPage() {
       </div>
 
     </div>
+
   );
+
 }

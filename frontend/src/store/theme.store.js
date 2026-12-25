@@ -6,7 +6,7 @@ export const useThemeStore = create(
     (set) => ({
       mode: "dark",
 
-      theme: "emerald",
+      theme: "rose",
 
       setMode: (mode) => set({ mode }),
 
