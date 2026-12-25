@@ -23,6 +23,7 @@ import CompetitorsPage from "@/pages/CompetitorPage";
 import ResearchPage from "@/pages/ResearchPage";
 import AnalysisPage from "@/pages/AnalysisPage";
 import StrategyPage from "@/pages/StrategyPage";
+import ChatPage from "@/pages/ChatPage";
 
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -98,17 +99,10 @@ export default function AppRoutes() {
   path="strategy"
   element={<StrategyPage />}
 />
-          <Route
-            path="chat"
-            element={
-              <PlaceholderPage
-                title="AI Assistant"
-                description="Interact with your brand knowledge."
-                icon={MessageSquare}
-              />
-            }
-          />
-
+         <Route
+  path="chat"
+  element={<ChatPage />}
+/>
           <Route
             path="settings"
             element={<SettingsPage />}

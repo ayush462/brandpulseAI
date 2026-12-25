@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import  useBrandStore  from "@/store/brand.store";
+import useChatStore from "@/store/chat.store";
 
 import * as authService from "@/services/auth.service";
 
@@ -80,6 +81,7 @@ export const useAuthStore = create(
 
   useBrandStore.getState().clearActiveBrand();
 
+  useChatStore.getState().clearActiveConversation();
   queryClient.clear();
 },
 
