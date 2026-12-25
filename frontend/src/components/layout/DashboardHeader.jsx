@@ -18,6 +18,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 
 import ThemeSelector from "@/components/common/ThemeSelector";
+import BrandSwitcher from "@/components/layout/BrandSwitcher";
 
 const pageNames = {
   "/dashboard": "Overview",
@@ -80,8 +81,18 @@ export default function DashboardHeader() {
         </Breadcrumb>
 
       </div>
+<div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
 
-      <ThemeSelector />
+  <BrandSwitcher />
+
+  <Separator
+    orientation="vertical"
+    className="h-10"
+  />
+
+  <ThemeSelector />
+
+</div>
 
     </header>
   );
