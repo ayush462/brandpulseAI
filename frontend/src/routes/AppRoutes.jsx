@@ -21,6 +21,8 @@ import SettingsPage from "@/pages/SettingsPage";
 import BrandsPage from "@/pages/BrandsPage";
 import CompetitorsPage from "@/pages/CompetitorPage";
 import ResearchPage from "@/pages/ResearchPage";
+import AnalysisPage from "@/pages/AnalysisPage";
+import StrategyPage from "@/pages/StrategyPage";
 
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -89,27 +91,13 @@ export default function AppRoutes() {
   element={<ResearchPage />}
 />
           <Route
-            path="analysis"
-            element={
-              <PlaceholderPage
-                title="Market Analysis"
-                description="Explore structured market insights."
-                icon={ChartNoAxesCombined}
-              />
-            }
-          />
-
+  path="analysis"
+  element={<AnalysisPage />}
+/>
           <Route
-            path="strategy"
-            element={
-              <PlaceholderPage
-                title="AI Strategy"
-                description="Generate actionable marketing strategies."
-                icon={Target}
-              />
-            }
-          />
-
+  path="strategy"
+  element={<StrategyPage />}
+/>
           <Route
             path="chat"
             element={
