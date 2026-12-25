@@ -1,5 +1,5 @@
 import { useBrands } from "@/hooks/useBrands";
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 
 export default function useActiveBrand() {
 

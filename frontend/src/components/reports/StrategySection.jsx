@@ -6,7 +6,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 
-import MarkdownContent from "@/components/common/MarkdownContent";
+import MarkdownContent from "@/components/common/MarkDownContent";
 
 
 export const formatLabel = (value) => {

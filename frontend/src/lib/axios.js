@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getErrorMessage } from "@/utils/error.utils";
+import { getErrorMessage } from "@/utils/error.utils.js";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
@@ -45,7 +45,7 @@ api.interceptors.response.use(
 
     if (status === 401 && !isAuthRequest) {
       const { useAuthStore } = await import(
-        "@/store/auth.store"
+        "@/store/auth.store.js"
       );
 
       useAuthStore.getState().logout();

@@ -12,7 +12,7 @@ import {
   updateCompetitor,
   deleteCompetitor,
   discoverCompetitors,
-} from "@/api/competitor.api";
+} from "@/api/competitor.api.js";
 
 const getErrorMessage = (error) =>
   error.response?.data?.message ||

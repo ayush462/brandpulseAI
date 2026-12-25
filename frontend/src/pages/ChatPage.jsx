@@ -23,8 +23,8 @@ import ChatMessage from "@/components/chat/ChatMessage";
 import ChatComposer from "@/components/chat/ChatComposer";
 import ChatTypingIndicator from "@/components/chat/ChatTypingIndicator";
 
-import useBrandStore from "@/store/brand.store";
-import useChatStore from "@/store/chat.store";
+import useBrandStore from "@/store/brand.store.js";
+import useChatStore from "@/store/chat.store.js";
 
 import {
   useConversations,

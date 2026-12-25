@@ -7,9 +7,9 @@ import {
 
 import { Loader2 } from "lucide-react";
 
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/store/auth.store.js";
 
-import { getMe } from "@/services/auth.service";
+import { getMe } from "@/services/auth.service.js";
 
 export default function ProtectedRoute() {
   const { token, isAuthenticated } = useAuthStore();

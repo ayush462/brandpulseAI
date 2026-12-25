@@ -6,9 +6,9 @@ import {
 
 import { toast } from "sonner";
 
-import * as brandApi from "@/api/brand.api";
+import * as brandApi from "@/api/brand.api.js";
 
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 
 
 export const useBrands = () => {

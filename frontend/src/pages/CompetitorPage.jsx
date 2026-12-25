@@ -25,7 +25,7 @@ import CompetitorForm from "@/components/competitors/CompetitorForm";
 import DeleteCompetitorDialog from "@/components/competitors/DeleteCompetitorDialog";
 import DiscoverCompetitorsDialog from "@/components/competitors/DiscoverCompetitorsDialog";
 
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 import { useCompetitors } from "@/hooks/useCompetitors";
 
 const filters = [

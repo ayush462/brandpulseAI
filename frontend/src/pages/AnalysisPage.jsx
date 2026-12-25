@@ -22,7 +22,7 @@ import ReportLoadingState from "@/components/reports/ReportLoadingState";
 
 import AnalysisReport from "@/components/reports/AnalysisReport";
 
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 
 import { useLatestReport } from "@/hooks/useReports";
 

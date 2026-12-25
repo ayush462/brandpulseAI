@@ -12,7 +12,7 @@ import {
   getReports,
   getReportById,
   deleteReport,
-} from "@/api/report.api";
+} from "@/api/report.api.js";
 
 
 const getErrorMessage = (error) => {

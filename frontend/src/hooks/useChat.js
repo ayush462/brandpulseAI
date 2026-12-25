@@ -11,7 +11,7 @@ import {
   getConversations,
   getMessages,
   sendMessage,
-} from "@/api/chat.api";
+} from "@/api/chat.api.js";
 
 
 const getErrorMessage = (error) => {

@@ -19,7 +19,7 @@ import { Label } from "@/components/ui/label";
 
 import PasswordInput from "@/components/auth/PasswordInput";
 
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/store/auth.store.js";
 
 export default function LoginPage() {
   const navigate = useNavigate();

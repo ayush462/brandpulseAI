@@ -17,8 +17,8 @@ import { Button } from "@/components/ui/button";
 
 import PageHeader from "@/components/common/PageHeader";
 
-import { useAuthStore } from "@/store/auth.store";
-import { useThemeStore } from "@/store/theme.store";
+import { useAuthStore } from "@/store/auth.store.js";
+import { useThemeStore } from "@/store/theme.store.js";
 
 const themes = [
   { name: "Emerald", value: "emerald", color: "#34d399" },

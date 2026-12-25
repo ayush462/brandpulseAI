@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-import { competitorSchema } from "@/schemas/competitor.schema";
+import { competitorSchema } from "@/schemas/competitor.schema.js";
 
 import {
   useCreateCompetitor,

@@ -22,12 +22,12 @@ import {
 
 import { buttonVariants } from "@/components/ui/button";
 
-import MarkdownContent from "@/components/common/MarkdownContent";
+import MarkdownContent from "@/components/common/MarkDownContent";
 
 import {
   getResearchContent,
   extractResearchSources,
-} from "@/utils/research.utils";
+} from "@/utils/research.utils.js";
 
 
 const ResearchReport = ({ report }) => {

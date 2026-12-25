@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useBrands } from "@/hooks/useBrands";
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 
 export default function BrandSwitcher() {
 

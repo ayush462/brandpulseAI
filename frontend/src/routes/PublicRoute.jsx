@@ -3,7 +3,7 @@ import {
   Outlet,
 } from "react-router";
 
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/store/auth.store.js";
 
 export default function PublicRoute() {
   const { isAuthenticated, token } = useAuthStore();

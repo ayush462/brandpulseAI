@@ -30,7 +30,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/store/auth.store.js";
 
 export default function UserMenu() {
   const navigate = useNavigate();

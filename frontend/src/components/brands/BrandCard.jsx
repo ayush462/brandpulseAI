@@ -25,7 +25,7 @@ import {
     Building2
 } from "lucide-react";
 
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 
 export default function BrandCard({
     brand,

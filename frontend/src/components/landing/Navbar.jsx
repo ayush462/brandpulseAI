@@ -22,7 +22,7 @@ import {
 import Logo from "@/components/common/Logo";
 import ThemeSelector from "@/components/common/ThemeSelector";
 
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/store/auth.store.js";
 
 
 const links = [

@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import  useBrandStore  from "@/store/brand.store";
-import useChatStore from "@/store/chat.store";
+import  useBrandStore  from "@/store/brand.store.js";
+import useChatStore from "@/store/chat.store.js";
 
-import * as authService from "@/services/auth.service";
+import * as authService from "@/services/auth.service.js";
 
 import { queryClient } from "@/lib/queryClient";
 

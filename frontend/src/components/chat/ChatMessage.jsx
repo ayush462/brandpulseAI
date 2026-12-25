@@ -20,7 +20,7 @@ import {
 
 import {
   normalizeMessageContent,
-} from "@/utils/chat.utils";
+} from "@/utils/chat.utils.js";
 
 
 const ChatMessage = ({

@@ -19,7 +19,7 @@ import ReportEmptyState from "@/components/reports/ReportEmptyState";
 import ReportLoadingState from "@/components/reports/ReportLoadingState";
 import ResearchReport from "@/components/reports/ResearchReport";
 
-import useBrandStore from "@/store/brand.store";
+import useBrandStore from "@/store/brand.store.js";
 
 import { useLatestReport } from "@/hooks/useReports";
 

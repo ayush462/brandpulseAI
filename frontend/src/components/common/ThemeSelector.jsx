@@ -12,7 +12,7 @@ import {
   DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 
-import { useThemeStore } from "@/store/theme.store";
+import { useThemeStore } from "@/store/theme.store.js";
 
 const themes = [
   { name: "Emerald", value: "emerald", color: "#34d399" },

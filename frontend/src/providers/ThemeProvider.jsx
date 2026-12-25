@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useThemeStore } from "@/store/theme.store";
+import { useThemeStore } from "@/store/theme.store.js";
 
 export default function ThemeProvider({ children }) {
   const mode = useThemeStore((state) => state.mode);
