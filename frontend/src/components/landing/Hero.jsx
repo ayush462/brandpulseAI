@@ -9,7 +9,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-import DashboardPreview from "./DashboardPreview";
+import DashboardPreview from "./Dashboardpreview";
 
 export default function Hero() {
   return (
