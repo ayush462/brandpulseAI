@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 
 import { toast } from "sonner";
 
-import MarkdownContent from "@/components/common/MarkdownContent";
+import MarkdownContent from "@/components/common/MarkDownContent";
 
 import {
   StrategyContent,
