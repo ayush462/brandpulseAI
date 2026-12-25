@@ -20,6 +20,7 @@ import DashboardPage from "@/pages/DashboardPage";
 import SettingsPage from "@/pages/SettingsPage";
 import BrandsPage from "@/pages/BrandsPage";
 import CompetitorsPage from "@/pages/CompetitorPage";
+import ResearchPage from "@/pages/ResearchPage";
 
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -84,16 +85,9 @@ export default function AppRoutes() {
   element={<CompetitorsPage />}
 />
           <Route
-            path="research"
-            element={
-              <PlaceholderPage
-                title="AI Research"
-                description="Launch intelligent brand research."
-                icon={Search}
-              />
-            }
-          />
-
+  path="research"
+  element={<ResearchPage />}
+/>
           <Route
             path="analysis"
             element={
