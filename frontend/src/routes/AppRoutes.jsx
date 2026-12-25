@@ -18,6 +18,7 @@ import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import DashboardPage from "@/pages/DashboardPage";
 import SettingsPage from "@/pages/SettingsPage";
+import BrandsPage from "@/pages/BrandsPage";
 
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -72,16 +73,10 @@ export default function AppRoutes() {
             element={<DashboardPage />}
           />
 
-          <Route
-            path="brands"
-            element={
-              <PlaceholderPage
-                title="My Brands"
-                description="Manage your registered brands."
-                icon={Building2}
-              />
-            }
-          />
+         <Route
+  path="brands"
+  element={<BrandsPage />}
+/>
 
           <Route
             path="competitors"

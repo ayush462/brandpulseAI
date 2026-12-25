@@ -1,28 +1,33 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+const useBrandStore = create(
 
-export const useBrandStore = create(
-  persist(
-    (set) => ({
-      activeBrandId: null,
+    persist(
 
-      setActiveBrand: (brandId) =>
-        set({
-          activeBrandId: brandId,
+        (set) => ({
+
+            activeBrandId: null,
+
+            setActiveBrand: (brandId) =>
+                set({
+                    activeBrandId: brandId
+                }),
+
+            clearActiveBrand: () =>
+                set({
+                    activeBrandId: null
+                })
         }),
 
-      clearActiveBrand: () =>
-        set({
-          activeBrandId: null,
-        }),
-    }),
+        {
+            name: "brandpulse-brand-storage",
 
-    {
-      name: "brandpulse-brand",
-
-      partialize: (state) => ({
-        activeBrandId: state.activeBrandId,
-      }),
-    }
-  )
+            partialize: (state) => ({
+                activeBrandId: state.activeBrandId
+            })
+        }
+    )
 );
+export default useBrandStore;
+
+ 

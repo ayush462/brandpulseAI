@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { useBrandStore } from "@/store/brand.store";
+import  useBrandStore  from "@/store/brand.store";
 
 import * as authService from "@/services/auth.service";
 
