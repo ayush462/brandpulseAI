@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/sidebar";
 
 import BrandSwitcher from "./BrandSwitcher";
-import UserMenu from "./UserMenu";
+import UserMenu from "./Usermenu";
 
 const navigation = [
   {
