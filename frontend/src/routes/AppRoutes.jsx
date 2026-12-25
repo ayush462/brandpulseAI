@@ -19,6 +19,7 @@ import RegisterPage from "@/pages/RegisterPage";
 import DashboardPage from "@/pages/DashboardPage";
 import SettingsPage from "@/pages/SettingsPage";
 import BrandsPage from "@/pages/BrandsPage";
+import CompetitorsPage from "@/pages/CompetitorPage";
 
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
@@ -78,17 +79,10 @@ export default function AppRoutes() {
   element={<BrandsPage />}
 />
 
-          <Route
-            path="competitors"
-            element={
-              <PlaceholderPage
-                title="Competitors"
-                description="Discover and manage your competitors."
-                icon={Users}
-              />
-            }
-          />
-
+         <Route
+  path="competitors"
+  element={<CompetitorsPage />}
+/>
           <Route
             path="research"
             element={
